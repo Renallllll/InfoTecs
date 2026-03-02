@@ -1,0 +1,19 @@
+# Папка сборки CMake
+build/
+out/
+
+# Служебные файлы Visual Studio
+.vs/
+*.user
+*.suo
+CMakeSettings.json
+
+# Скомпилированные бинарники
+*.exe
+*.obj
+*.pdb
+
+_deps/
+*.lib
+*.ilk
+*.exp

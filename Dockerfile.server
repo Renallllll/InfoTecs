@@ -1,0 +1,18 @@
+FROM ubuntu:22.04
+
+# Устанавливаем инструменты сборки
+RUN apt-get update && apt-get install -y \
+    cmake g++ git ninja-build \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /app
+COPY . .
+
+# Собираем проект
+RUN cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Release \
+    && cmake --build build --parallel
+
+EXPOSE 9000
+
+# Запуск с параметрами через echo (автоматический ввод)
+CMD ["sh", "-c", "printf '2\n4\n0.0001\n2\n2\n9000\n' | ./build/server/integral_server"]
